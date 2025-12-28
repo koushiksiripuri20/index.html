@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym & Meal Tracker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b0b0b;
+      color: #fff;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      font-size: 28px;
+      letter-spacing: 2px;
+      color: #e50914;
+      text-shadow: 0 0 10px #e50914;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+    h2 {
+      border-left: 4px solid #e50914;
+      padding-left: 10px;
+    }
+    input, textarea, button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+    button {
+      background: #e50914;
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      box-shadow: 0 0 10px #e50914;
+    }
+    .card {
+      background: #141414;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(229,9,20,0.2);
+    }
+    .log {
+      font-size: 14px;
+      opacity: 0.9;
+      border-bottom: 1px solid #333;
+      padding: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>GYM & MEAL TRACKER</header>
+
+  <div class="container">
+    <div class="card">
+      <h2>🏋️ Daily Gym Routine</h2>
+      <input id="exercise" placeholder="Exercise name" />
+      <input id="sets" placeholder="Sets / Reps / Weight" />
+      <button onclick="saveGym()">Save Workout</button>
+      <div id="gymLogs"></div>
+    </div>
+
+    <div class="card">
+      <h2>🍽️ Daily Meals</h2>
+      <textarea id="breakfast" placeholder="Breakfast"></textarea>
+      <textarea id="lunch" placeholder="Lunch"></textarea>
+      <textarea id="dinner" placeholder="Dinner"></textarea>
+      <button onclick="saveMeal()">Save Meals</button>
+      <div id="mealLogs"></div>
+    </div>
+  </div>
+
+  <script>
+    const today = new Date().toLocaleDateString();
+
+    function saveGym() {
+      const exercise = document.getElementById('exercise').value;
+      const sets = document.getElementById('sets').value;
+      if (!exercise || !sets) return alert('Fill all workout fields');
+
+      const data = JSON.parse(localStorage.getItem('gymData')) || [];
+      data.push({ date: today, exercise, sets });
+      localStorage.setItem('gymData', JSON.stringify(data));
+      displayGym();
+    }
+
+    function saveMeal() {
+      const breakfast = document.getElementById('breakfast').value;
+      const lunch = document.getElementById('lunch').value;
+      const dinner = document.getElementById('dinner').value;
+
+      const data = JSON.parse(localStorage.getItem('mealData')) || [];
+      data.push({ date: today, breakfast, lunch, dinner });
+      localStorage.setItem('mealData', JSON.stringify(data));
+      displayMeals();
+    }
+
+    function displayGym() {
+      const logs = document.getElementById('gymLogs');
+      logs.innerHTML = '';
+      const data = JSON.parse(localStorage.getItem('gymData')) || [];
+      data.reverse().forEach(item => {
+        logs.innerHTML += `<div class="log">📅 ${item.date} — ${item.exercise} (${item.sets})</div>`;
+      });
+    }
+
+    function displayMeals() {
+      const logs = document.getElementById('mealLogs');
+      logs.innerHTML = '';
+      const data = JSON.parse(localStorage.getItem('mealData')) || [];
+      data.reverse().forEach(item => {
+        logs.innerHTML += `<div class="log">📅 ${item.date}<br>🍳 ${item.breakfast}<br>🥗 ${item.lunch}<br>🍽️ ${item.dinner}</div>`;
+      });
+    }
+
+    displayGym();
+    displayMeals();
+  </script>
+</body>
+</html>
